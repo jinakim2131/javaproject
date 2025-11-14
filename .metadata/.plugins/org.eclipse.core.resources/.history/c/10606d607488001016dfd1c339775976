@@ -1,0 +1,18 @@
+
+class MyThread extends Thread {
+	@Override
+	public void run() {
+		for(int i=1; i<=500; i++) {
+			System.out.print(new String("-"));
+			if(i%50 == 0) System.out.println();
+			for(int j=0; j<10000000; j++) {
+				// 내용 없음 - 공회전
+			}
+		}
+	}
+}
+public class ThreadTest04 {
+	public static void main(String[] args) {
+		
+	}
+}

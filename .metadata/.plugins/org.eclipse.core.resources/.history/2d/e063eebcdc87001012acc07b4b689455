@@ -1,0 +1,33 @@
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class FileWriterTest01 {
+	public static void main(String[] args) {
+		FileReader fr = null;
+		FileWriter fw = null;
+		
+		try {
+			// 파일 스트림 생성(경로 설정)
+			fr = new FileReader("E:/temp/test01.txt");
+			fw = new FileWriter("E:/temp/test01_copy02.txt");
+			
+			// 파일 읽기 -> 파일 쓰기(파일 복사)
+			int data = 0;
+			if((data = fr.read()) != -1) {
+				fw.write(data);
+			}
+			// 파일 스트림 닫기
+			fr.close();
+			fw.close();
+		} catch(FileNotFoundException e) {
+			e.printStackTrace();
+		} catch(IOException e) {
+			e.printStackTrace();
+		}
+		
+		// 실행 결과
+		// E:/temp/에 test01.txt 와 test01_copy02.txt 있음. -> 파일 복사 완료, 내용 동일
+	}
+}

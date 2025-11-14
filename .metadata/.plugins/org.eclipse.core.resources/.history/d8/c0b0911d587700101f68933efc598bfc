@@ -1,0 +1,13 @@
+import java.util.Scanner;
+
+public class LoopTest07 {
+	public static void main(String[] args) {
+		// < 가위-바위-보 게임 >
+		// 0(가위), 1(바위), 2(보)
+		// 문제) 유저가 반드시 0, 1, 2 중에서 하나의 정수를 입력하도록 하고, 컴퓨터는 0, 1, 2 중에서 난수를 발생시켜,
+		// 승-패-무승부의 여부를 알 수 있도록 프로그래밍 하시오.
+		Scanner sc = new Scanner(System.in);
+		
+		sc.close();
+	}
+}

@@ -1,0 +1,35 @@
+import javax.swing.JOptionPane;
+
+// 사용자 정의 쓰레드
+class MyThread extends Thread {
+	// 1초마다 반복문을 회전하도록 설정 - Thread.sleep(밀리초) 메서드 활용
+	@Override
+	public void run() {
+		for(int i=10; i>=0; i--) {
+			System.out.println(i);
+			try {
+				Thread.sleep(1000); // 밀리초 단위로 기재
+			} catch(InterruptedException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+}
+
+public class ThreadTest03 {
+	public static void main(String[] args) {
+		// 사용자 정의 쓰레드 생성
+		MyThread t1 = new MyThread();
+		t1.start();
+		
+		
+		// 우선순위 변경
+		t1.setPriority(1);
+		t2.setPriority(10);
+		
+		// 메인에서 쓰레드 생성
+		// JOptionPane.showInputDialog(창 안내 문구); 다이어로그창 띄우는 메서드
+		String input = JOptionPane.showInputDialog("이름을 입력하시오.");
+		System.out.println("당신의 이름은 " + input + "입니다.");
+	}
+}

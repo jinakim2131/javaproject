@@ -1,0 +1,24 @@
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+
+// 해결책: 대용량의 파일을 읽고 쓸 때 시간이 오래 걸리는 문제점을 해결함.
+// 파일 스트림에 대한 보조 스트림을 사용
+
+public class BufferedOutputStreamTest01 {
+	public static void main(String[] args) {
+		FileInputStream fis = null;
+		FileOutputStream fos = null;
+		
+		BufferedInputStream bis = null;
+		BufferedOutputStream bos = null;
+		
+		try {
+			fis = new FileInputStream("E:/temp/eclipse.zip");
+			fos = new FileOutputStream("E:/temp/eclipse_copy.zip");
+		} catch() {
+			
+		}
+	}
+}

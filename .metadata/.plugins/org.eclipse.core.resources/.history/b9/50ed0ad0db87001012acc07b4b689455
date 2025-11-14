@@ -1,0 +1,18 @@
+import java.io.FileNotFoundException;
+
+public class FileReaderTest01 {
+	public static void main(String[] args) {
+		FileReader fr = null;
+		
+		try {
+			// 파일 스트림 생성
+			fr = new FileReader("E:/temp/test01.txt");
+			
+			// 파일 읽기
+			
+			// 파일 닫기
+		} catch(FileNotFoundException e) {
+			e.printStackTrace();
+		}
+	}
+}

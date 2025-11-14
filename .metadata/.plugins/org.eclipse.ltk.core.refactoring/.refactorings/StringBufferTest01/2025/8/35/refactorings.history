@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;StringBuffer01&apos; to &apos;StringBufferTest01&apos;&#x0D;&#x0A;- Original project: &apos;StringBufferTest01&apos;&#x0D;&#x0A;- Original element: &apos;StringBuffer01&apos;&#x0D;&#x0A;- Renamed element: &apos;StringBufferTest01&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;StringBuffer01&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src&lt;{StringBuffer01.java[StringBuffer01" matchStrategy="1" name="StringBufferTest01" qualified="false" references="true" similarDeclarations="false" stamp="1756109204211" textual="false" version="1.0"/>
+</session>

@@ -1,0 +1,23 @@
+
+// 사용자 정의 쓰레드
+class MyThread extends Thread {
+	@Override
+	public void run() {
+		long startTime = System.currentTimeMillis();
+		for(int i=0; i<500; i++) {
+			System.out.printf("%s", new String("-"));
+			if(i%100 == 0) System.out.println();
+		}
+		System.out.println();
+		long endTime = System.currentTimeMillis();
+		long differTime = endTime - startTime;
+		System.out.println("소요 시간1: " + differTime);
+	}
+}
+
+public class ThreadTest02 {
+	public static void main(String[] args) {
+		// 사용자 정의 쓰레드 생성
+		
+	}
+}

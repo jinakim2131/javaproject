@@ -1,0 +1,39 @@
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+// 보조 입출력 스트림을 더 간결하게 사용하는 방법
+/*
+try ~ resource 구문을 사용
+- try()를 사용하여 입출력 스트림을 생성하는 방법
+- 장점: 파일 입출력 스트림을 자동으로 닫아주기 때문에 리소스의 낭비없이 안전하게 사용할 수 있음.
+*/
+
+public class BufferedOutputStreamTest03 {
+	public static void main(String[] args) {
+		// 보조 스트림 생성 -> 보조 스트림 안에 파일 입출력 스트림 생성
+		try(BufferedInputStream bis = new BufferedInputStream(new FileInputStream("E:/temp/eclipse.zip"));
+			BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream("E:/temp/eclipse_copy.zip"))) {		
+		
+			// 파일 복사
+			int data = 0;
+			long startTime = System.currentTimeMillis();
+			while((data = bis.read()) != -1) {
+				bos.write(data);
+			}
+			long endTime = System.currentTimeMillis();
+			long differenceTime = endTime - startTime;
+			
+			System.out.println("복사 시간: " + differenceTime + "ms"); // 복사 시간: 5505ms
+			System.out.println("파일 복사가 종료되었습니다.");
+			// 보조 스트림 닫기 생략 가능
+		} catch(FileNotFoundException e) {
+			e.printStackTrace();
+		} catch(IOException e) {
+			e.printStackTrace();
+		}
+	}
+}

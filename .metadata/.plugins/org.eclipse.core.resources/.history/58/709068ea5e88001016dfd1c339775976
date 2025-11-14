@@ -1,0 +1,27 @@
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+public class FileOutputStreamTest02 {
+	public static void main(String[] args) {
+		FileInputStream fis = null;
+		FileOutputStream fos = null;
+		
+		try {
+			// 입출력 스트림 생성
+			fis = new FileInputStream("E:/temp/eclipse.zip"); // 약 300MB의 대용량 파일
+			fos = new FileOutputStream("E:/temp/eclipse_copy.zip");
+			
+			// 파일 읽기 -> 쓰기
+			int data = 0;
+			while((data = fis.read()) != -1) { // -1: EOF
+				
+			}
+		} catch(FileNotFoundException e) {
+			e.printStackTrace();
+		} catch(IOException e) {
+			e.printStackTrace();
+		}
+	}
+}

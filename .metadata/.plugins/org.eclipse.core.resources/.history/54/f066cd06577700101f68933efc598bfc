@@ -1,0 +1,11 @@
+import java.util.Scanner;
+
+public class LoopTest07 {
+	public static void main(String[] args) {
+		// 문제) < 가위-바위-보 게임 >
+		
+		Scanner sc = new Scanner(System.in);
+		
+		sc.close();
+	}
+}

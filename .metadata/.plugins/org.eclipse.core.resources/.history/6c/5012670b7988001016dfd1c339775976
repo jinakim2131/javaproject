@@ -1,0 +1,22 @@
+
+// 공유 기록판
+class SyncBoard {
+	private int tot = 0;
+	
+	public void add() {
+		int n = tot;
+		for(int i=0; i<10; i++) {
+			Thread.yield();
+		}
+		n += 10;
+		tot = n;
+		System.out.println(Thread.currentThread().getName() + " : " + tot);
+	}
+}
+
+
+public class ThreadTest05 {
+	public static void main(String[] args) {
+		
+	}
+}

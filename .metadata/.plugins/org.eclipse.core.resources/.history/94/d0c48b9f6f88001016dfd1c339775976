@@ -1,0 +1,27 @@
+
+// Thread 클래스
+// - Thread 클래스 안의 메서드인 run() 메서드를 오버라이딩해야 함.
+
+class MyThread1 extends Thread {
+	@Override
+	public void run() {
+		for(int i=0; i<10; i++) {
+			System.out.println(getName());
+		}
+	}
+}
+
+public class ThreadTest01 {
+	public static void main(String[] args) {
+		// 쓰레드 생성 방법
+		MyThread1 t1 = new MyThread1();
+		Thread t2 = new Thread(new MyThread1());
+		
+		// 사용 방법
+		//t1.run();
+		
+		t1.start();
+		t2.start();
+		
+	}
+}

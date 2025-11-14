@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;DateType01&apos; to &apos;DataType01&apos;&#x0D;&#x0A;- Original project: &apos;DataType01&apos;&#x0D;&#x0A;- Original element: &apos;DateType01&apos;&#x0D;&#x0A;- Renamed element: &apos;DataType01&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;DateType01&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src&lt;{DateType01.java[DateType01" matchStrategy="1" name="DataType01" qualified="false" references="true" similarDeclarations="false" stamp="1754536915166" textual="false" version="1.0"/>
+</session>

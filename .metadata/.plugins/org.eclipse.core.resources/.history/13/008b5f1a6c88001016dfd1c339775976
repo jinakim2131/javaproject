@@ -1,0 +1,105 @@
+import java.io.File;
+import java.io.IOException;
+
+public class FileTest02 {
+	public static void main(String[] args) {
+		File f1 = new File("E:/temp/eclipse.zip");
+		File f2 = new File("E:/temp/java_test");
+		File f3 = new File("E:/temp");
+		File f4 = new File("E:/temp/hello.txt");
+		
+		// 1. 파일인지의 여부 - isFile() 메서드 활용
+		String result = "";
+		
+		if(f1.isFile()) {
+			result = "파일";
+		} else {
+			result = "디렉토리";
+		}
+		System.out.println(f1.getName() + "은 " + result + "입니다."); // eclipse.zip은 파일입니다.
+		
+		// 2. 디렉토리인지의 여부 - isDirectory() 메서드 활용
+		if(f3.isDirectory()) {
+			result = "디렉토리";
+		} else {
+			result = "파일";
+		}
+		System.out.println(f3.getName() + "는 " + result + "입니다."); // temp는 디렉토리입니다.
+		
+		// 3. 파일의 존재 여부를 확인 - exists() 메서드 활용
+		if(f4.exists()) {
+			System.out.println(f4.getName() + "은 존재하는 파일입니다.");
+		} else {
+			System.out.println(f4.getName() + "은 존재하지 않는 파일입니다.");
+		} // hello.txt은 존재하지 않는 파일입니다.
+		
+		if(f1.exists()) {
+			System.out.println(f1.getName() + "은 존재하는 파일입니다.");
+		} else {
+			System.out.println(f1.getName() + "은 존재하지 않는 파일입니다.");
+		} // eclipse.zip은 존재하는 파일입니다.
+		
+		// 4. 디렉토리의 존재 여부를 확인 - exists() 메서드 활용
+		if(f2.exists()) {
+			System.out.println(f2.getName() + "은 존재하는 디렉토리입니다.");
+		} else {
+			System.out.println(f2.getName() + "은 존재하지 않는 디렉토리입니다.");
+		} // java_test은 존재하지 않는 디렉토리입니다.
+		
+		if(f3.exists()) {
+			System.out.println(f3.getName() + "은 존재하는 디렉토리입니다.");
+		} else {
+			System.out.println(f3.getName() + "은 존재하지 않는 디렉토리입니다.");
+		} // temp은 존재하는 디렉토리입니다.
+		
+		// 5. 파일의 생성 - createNewFile() 메서드 활용 - 에러나므로 예외처리
+		try {
+			f4.createNewFile();
+			System.out.println(f4.getName() + "파일을 생성되었습니다.");
+		} catch(IOException e) {
+			e.printStackTrace();
+			System.out.println(f4.getName() + "파일의 생성에 실패하였습니다.");
+		} // hello.txt파일을 생성되었습니다. -> 실제로 생성됨을 확인하였음~!
+		
+		// 6. 디렉토리의 생성 - mkdir() 메서드 활용 - 에러안남
+		f2.mkdir(); // make directory의 약자
+		System.out.println(f2.getName() + "디렉토리를 생성하였습니다."); // java_test디렉토리를 생성하였습니다. -> 실제로 생성됨을 확인하였음~!
+		
+		// 7. 파일명 변경 - renameTo() 메서드 활용 - 리턴타입이 boolean이라 if문으로 해결
+		// 123.txt 파일을 number.txt 파일로 파일명을 변경
+		File f5 = new File("E:/temp/123.txt");
+		File f6 = new File("E:/temp/number.txt");
+		if(f5.renameTo(f6)) {
+			System.out.println(f5.getName() +"에서 " + f6.getName() + "으로 파일명이 변경되었습니다.");
+		} else {
+			System.out.println("파일명 변경에 실패하였습니다");
+		} // 123.txt에서 number.txt으로 파일명이 변경되었습니다. -> 실제로 파일명 변경됨을 확인함~!
+		
+		// 8. 파일 이동 - renameTo() 메서드 활용 - 리턴타입이 boolean이라 if문으로 해결
+		File f7 = new File("E:/temp/java_test/number2.txt");
+		if(f6.renameTo(f7)) {
+			System.out.println("파일을 이동하고 이름을 변경하였습니다.");
+		} else {
+			System.out.println("파일 이동에 실패하였습니다.");
+		} // 파일을 이동하고 이름을 변경하였습니다. -> 실제로 파일위치 이동 및 이름 변경됨을 확인함~!
+		
+		// 9. 파일 삭제 - delete() 메서드 활용 - 리턴타입이 boolean이라 if문으로 해결
+		File f8 = new File("E:/temp/hello.txt");
+		if(f8.delete()) {
+			System.out.println(f8.getName() + "파일을 삭제하였습니다.");
+		} else {
+			System.out.println(f8.getName() + "파일 삭제에 실패하였습니다.");
+		} // hello.txt파일을 삭제하였습니다. -> 실제로 삭제됨을 확인함~!
+	 
+		// 10. 파일과 디렉토리에 대한 자세한 정보 확인
+		File f9 = new File("E:/temp");
+		String[] fileList = f9.list();
+		
+		for(String s : fileList) {
+			File f = new File(f9, s);  // s: temp디렉토리 안에 있는 각 디렉토리와 파일의 이름
+			long t = f.lastModified(); // 파일의 최종 변경 시간에 관한 정보
+			System.out.print(s + " | 파일 크기: " + f.length() + " | ");
+			System.out.printf("최종 수정 일시: %tY년 %tb월 %td일 %ta요일 %tT\n", t, t, t, t, t);
+		}
+	}
+}

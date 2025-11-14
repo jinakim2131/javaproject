@@ -1,0 +1,46 @@
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+// 보조 입출력 스트림을 간결하게 사용하는 방법
+
+public class BufferedOutputStreamTest02 {
+	public static void main(String[] args) {	
+		BufferedInputStream bis = null;
+		BufferedOutputStream bos = null;
+		
+		try {
+			// 파일 입출력 스트림 생성
+			fis = new FileInputStream("E:/temp/eclipse.zip");
+			fos = new FileOutputStream("E:/temp/eclipse_copy.zip");
+			
+			// 보조 스트림 생성
+			bis = new BufferedInputStream(fis);
+			bos = new BufferedOutputStream(fos);
+			
+			// 파일 복사
+			int data = 0;
+			long startTime = System.currentTimeMillis();
+			while((data = bis.read()) != -1) {
+				bos.write(data);
+			}
+			long endTime = System.currentTimeMillis();
+			long differenceTime = endTime - startTime;
+			
+			System.out.println("복사 시간: " + differenceTime + "ms"); // 복사 시간: 5505ms
+			System.out.println("파일 복사가 종료되었습니다.");
+
+			// 보조 스트림 닫기 -> 자동으로 파일 입출력 스트림을 닫도록 되어 있음. (파일 입출력 스트림 닫기는 따로 써줄 필요 없음)
+			bis.close();
+			bos.close();
+			
+		} catch(FileNotFoundException e) {
+			e.printStackTrace();
+		} catch(IOException e) {
+			e.printStackTrace();
+		}
+	}
+}
